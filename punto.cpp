@@ -61,6 +61,21 @@ class Poligono {
         void mostrarPoligono();
 };
 
+Poligono::Poligono(Punto p[], int cantidad) {
+    if (cantidad < 3) {
+        cout << "Advertencia: un poligono necesita al menos 3 vertices." << endl;
+    }
+    n = cantidad;
+    vertices = new Punto[n];
+    for (int i = 0; i < n; i++) {
+        vertices[i] = p[i];
+    }
+}
+
+Poligono::~Poligono() {
+    delete[] vertices;
+}
+
 int main() {
     return 0;
 }
