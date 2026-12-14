@@ -53,6 +53,7 @@ class Poligono {
         int n;
     public:
         Poligono(Punto[], int);
+        Poligono(const Poligono &);
         ~Poligono();
         void trasladar(double, double);
         void escalar(double, double);
@@ -72,6 +73,13 @@ Poligono::Poligono(Punto p[], int cantidad) {
     }
 }
 
+Poligono::Poligono(const Poligono &otro) {
+    n = otro.n;
+    vertices = new Punto[n];
+    for (int i=0; i<n; i++) {
+        vertices[i] = otro.vertices[i];
+    }
+}
 Poligono::~Poligono() {
     delete[] vertices;
 }
