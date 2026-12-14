@@ -83,6 +83,38 @@ Poligono::Poligono(const Poligono &otro) {
 Poligono::~Poligono() {
     delete[] vertices;
 }
+void Poligono::trasladar(double dx, double dy) {
+    for (int i = 0; i < n; i++) {
+        vertices[i].setX(vertices[i].getX() + dx);
+        vertices[i].setY(vertices[i].getY() + dy);
+    }
+}
+void Poligono::escalar(double fx, double fy) {
+    for (int i = 0; i < n; i++) {
+        vertices[i].setX(vertices[i].getX() * fx);
+        vertices[i].setY(vertices[i].getY() * fy);
+    }
+}
+
+int Poligono::numVertices() {
+    return n;
+}
+
+double Poligono::perimetro() {
+    double suma=0;
+    for (int i = 0; i < n; i++) {
+        suma += vertices[i].distancia(vertices[(i + 1) % n]);
+    }
+    return suma;
+}
+
+void Poligono::mostrarPoligono() {
+    for (int i= 0; i < n;i++) {
+        cout << "  Vertice " << i + 1 << ": ";
+        vertices[i].mostrarPunto();
+        cout << endl;
+    }
+}
 
 int main() {
     return 0;
