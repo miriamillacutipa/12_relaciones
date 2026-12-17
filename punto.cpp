@@ -117,5 +117,28 @@ void Poligono::mostrarPoligono() {
 }
 
 int main() {
+	Punto p[4] = {Punto(0, 0), Punto(4, 0), Punto(4, 3), Punto(0, 3)};
+    Poligono rectangulo(p, 4);
+
+    cout << "POLIGONO ORIGINAL" << endl;
+    rectangulo.mostrarPoligono();
+    cout << "Numero de vertices: " << rectangulo.numVertices() << endl;
+    cout << "Perimetro: " << rectangulo.perimetro() << endl;
+
+    Poligono copia(rectangulo);
+    copia.trasladar(2, 1);
+
+    cout << "\nCOPIA TRASLADADA (2, 1)" << endl;
+    copia.mostrarPoligono();
+
+    cout << "\nORIGINAL (no debe haber cambiado)" << endl;
+    rectangulo.mostrarPoligono();
+
+    copia.escalar(2, 2);
+
+    cout << "\nCOPIA ESCALADA x2" << endl;
+    copia.mostrarPoligono();
+    cout << "Perimetro de la copia: " << copia.perimetro() << endl;
+
     return 0;
 }
